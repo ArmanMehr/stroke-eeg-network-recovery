@@ -13,8 +13,9 @@ params.show_subject_ids = false;
 lesion_side = ["L",'R','R','R','R','L','R','R','R','R','R','R',...
     'L','R','L','R','L','R','L','L','L','R','L','R','L','R','L'];
 
-demographics_path = 'data\Participant_Demographics.xlsx';
-graphs_path       = 'data\graph_final_code.mat';
+data_dir          = fullfile('.', 'data');
+demographics_path = fullfile(data_dir, 'Participant_Demographics.xlsx');
+graphs_path       = fullfile(data_dir, 'graph_final_code.mat');
 
 demog  = read_demographic_data(demographics_path);
 graphs = load(graphs_path).graph;
@@ -33,7 +34,7 @@ sw_options = struct( ...
     'nRand',            params.nRand, ...
     'nSwapFactor',      params.nSwapFactor);
 
-sw_cache = fullfile('data', sprintf('sw_directed_%s_AllMotors_contra_ipsi_d%.2f.mat', ...
+sw_cache = fullfile(data_dir, sprintf('sw_directed_%s_AllMotors_contra_ipsi_d%.2f.mat', ...
     params.band_dir, params.graph_percentage));
 
 from_cache = ~params.force_recompute && exist(sw_cache, 'file') == 2;
